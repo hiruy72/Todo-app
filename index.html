@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-check-circle"></i>
+                    <h1>TaskFlow</h1>
+                </div>
+                <div class="stats" id="task-stats">
+                    <span class="stat-item">
+                        <i class="fas fa-tasks"></i>
+                        <span id="total-tasks">0</span> tasks
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-check"></i>
+                        <span id="completed-tasks">0</span> completed
+                    </span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="add-task-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Add Task
+                </button>
+            </div>
+        </header>
+
+        <div class="filters">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search tasks..." class="search-input">
+                <button id="clear-search" class="clear-search hidden">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all">
+                        <i class="fas fa-list"></i>
+                        All
+                    </button>
+                    <button class="filter-btn" data-category="work">
+                        <i class="fas fa-briefcase"></i>
+                        Work
+                    </button>
+                    <button class="filter-btn" data-category="personal">
+                        <i class="fas fa-user"></i>
+                        Personal
+                    </button>
+                    <button class="filter-btn" data-category="shopping">
+                        <i class="fas fa-shopping-cart"></i>
+                        Shopping
+                    </button>
+                </div>
+                <div class="sort-controls">
+                    <i class="fas fa-sort sort-icon"></i>
+                    <select id="sort-select">
+                        <option value="dueDate">Due Date</option>
+                        <option value="title">Title</option>
+                        <option value="category">Category</option>
+                        <option value="created">Created</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Loading tasks...</span>
+            </div>
+        </div>
+        <div id="error" class="error hidden"></div>
+
+        <div id="tasks-container" class="tasks-container">
+            <!-- Tasks will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">
+                    <i class="fas fa-plus-circle"></i>
+                    Add New Task
+                </h2>
+                <button id="close-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title">
+                        <i class="fas fa-heading"></i>
+                        Title *
+                    </label>
+                    <input type="text" id="task-title" required placeholder="Enter task title">
+                </div>
+                <div class="form-group">
+                    <label for="task-description">
+                        <i class="fas fa-align-left"></i>
+                        Description
+                    </label>
+                    <textarea id="task-description" rows="3" placeholder="Add a description (optional)"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-category">
+                            <i class="fas fa-tag"></i>
+                            Category *
+                        </label>
+                        <select id="task-category" required>
+                            <option value="">Select category</option>
+                            <option value="work">
+                                <i class="fas fa-briefcase"></i>
+                                Work
+                            </option>
+                            <option value="personal">Personal</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            Due Date *
+                        </label>
+                        <input type="date" id="task-due-date" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancel-btn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Task
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
